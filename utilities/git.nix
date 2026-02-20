@@ -8,8 +8,8 @@
     settings = {
       credential.helper = "store";
       user = {
-        name = "OpenClaw"; # Just examples
-        email = "openclaw@gmail.com"; # Just examples
+        name = "gusjengis";
+        email = "anthony.j.green@outlook.com";
       };
     };
     lfs.enable = true;
