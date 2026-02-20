@@ -1,0 +1,55 @@
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
+  imports = [
+    ./theme/mod.nix
+    ./modules/mod.nix
+    ./programs/mod.nix
+    ./utilities/mod.nix
+    ./create_directories.nix
+    ./link_files.nix
+    ./update_on_boot.nix
+  ]
+  config = lib.mkMerge [
+    {
+      programs.home-manager.enable = true;
+
+      home.username = "gusjengis";
+      home.homeDirectory = "/home/gusjengis";
+
+      home.stateVersion = "25.05";
+
+      home.sessionVariables = {
+        SYNC_REPO_GROUPS = if config.dev.enable then "core,dev" else "core";
+      };
+
+      nixpkgs.config.allowUnfree = true;
+    }
+
+    (lib.mkIf config.desktopEnv.enable {
+      home.sessionVariables = {
+        LD_LIBRARY_PATH = /run/opengl-driver/lib;
+      };
+
+      services.flatpak = {
+        enable = true;
+
+        remotes = [
+          {
+            name = "flathub";
+            location = "https://flathub.org/repo/flathub.flatpakrepo";
+          }
+        ];
+
+        packages = [
+          "com.bambulab.BambuStudio"
+        ];
+      };
+    })
+  ];
+
+}

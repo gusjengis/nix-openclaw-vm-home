@@ -1,0 +1,31 @@
+{
+  config,
+  pkgs,
+  lib,
+  PC,
+  ...
+}:
+
+let
+  chromiumPkg = (pkgs.chromium.override { enableWideVine = true; });
+in
+{
+  config = lib.mkIf config.desktopEnv.enable {
+    programs.chromium = {
+      enable = true;
+      package = chromiumPkg;
+      commandLineArgs = [
+        "--ozone-platform=wayland"
+        "--ignore-gpu-blocklist"
+        "--hide-crash-restore-bubble"
+        "--disable-features=WaylandWpColorManagerV1"
+        # "--enable-unsafe-webgpu"
+      ];
+      extensions = [
+        "iobmefdldoplhmonnnkchglfdeepnfhd" # Google Search Keyboard Shortcuts
+        "eimadpbcbfnmbkopoojfekhnkhdbieeh" # Dark Reader
+        "jpkfgepcmmchgfbjblnodjhldacghenp" # Pie Adblock
+      ];
+    };
+  };
+}
